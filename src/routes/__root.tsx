@@ -12,6 +12,11 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CartDrawer } from "@/components/commerce/CartDrawer";
+import { QuickView } from "@/components/product/QuickView";
+import { CartProvider } from "@/context/CartContext";
+import { UIProvider } from "@/context/UIContext";
+import { WishlistProvider } from "@/context/WishlistContext";
 
 function NotFoundComponent() {
   return (
@@ -81,11 +86,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Premium Menswear — Understated. Never Unnoticed." },
+      { name: "description", content: "Timeless essentials with distinctive character. A wardrobe that speaks without saying a word." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Premium Menswear — Understated. Never Unnoticed." },
+      { property: "og:description", content: "Timeless essentials with distinctive character. A wardrobe that speaks without saying a word." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,7 +100,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -124,7 +135,15 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <UIProvider>
+        <CartProvider>
+          <WishlistProvider>
+            <Outlet />
+            <CartDrawer />
+            <QuickView />
+          </WishlistProvider>
+        </CartProvider>
+      </UIProvider>
     </QueryClientProvider>
   );
 }

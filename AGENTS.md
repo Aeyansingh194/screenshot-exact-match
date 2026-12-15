@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Routing is TanStack Router file routes in `src/routes` (not React Router DOM): the stack fixes the router.
+- Brand text (temporary wordmark, taglines) lives only in `src/lib/brand.ts`: the name is not final and must change in one place.
+- Products and collections are local data in `src/data`; cart and wishlist are browser-saved contexts in `src/context`, with pure logic in `src/lib/cart.ts` and `src/lib/catalog.ts` (tested in `src/test`): keeps a later Shopify swap contained.
+- Overlays use Radix Dialog plus `useScrollLock`, and scrollable panels carry `data-lenis-prevent`: Lenis otherwise scrolls the page behind them.
+- GSAP is imported from `src/lib/gsap.ts` and every animation is created inside `gsap.matchMedia()` and reverted on unmount: respects reduced motion and avoids leaked ScrollTriggers.
