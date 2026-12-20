@@ -34,10 +34,10 @@ export function EmblemMark({ className }: { className?: string }) {
 /** Temporary text wordmark with the emblem. Text comes from src/lib/brand.ts. */
 export function Wordmark({ className, showText = true }: { className?: string; showText?: boolean }) {
   return (
-    <Link to="/" aria-label={`${BRAND.wordmark} — home`} className={cn("flex items-center gap-3", className)}>
-      <EmblemTile className="h-11 w-9" />
+    <Link to="/" aria-label={`${BRAND.wordmark} — home`} className={cn("flex items-center gap-2.5 sm:gap-3", className)}>
+      <EmblemTile className="h-10 w-8 sm:h-11 sm:w-9" />
       {showText ? (
-        <span className="font-display text-xl leading-none font-medium tracking-[0.22em] uppercase">
+        <span className="font-display text-base leading-none font-medium tracking-[0.2em] whitespace-nowrap uppercase sm:text-xl sm:tracking-[0.22em]">
           {BRAND.wordmark}
         </span>
       ) : null}

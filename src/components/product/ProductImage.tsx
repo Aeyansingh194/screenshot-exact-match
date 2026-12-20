@@ -11,11 +11,14 @@ export function ProductImage({
   className,
   imgClassName,
   priority = false,
+  compact = false,
 }: {
   product: Product;
   className?: string;
   imgClassName?: string;
   priority?: boolean;
+  /** Small thumbnail: the placeholder drops its caption. */
+  compact?: boolean;
 }) {
   const src = product.images[0];
   return (
@@ -31,8 +34,19 @@ export function ProductImage({
         />
       ) : (
         <div className="flex size-full flex-col items-center justify-center gap-5 border border-border/70">
-          <img src={mark.url} alt="" width={375} height={470} loading="lazy" className="h-20 w-auto opacity-35 grayscale" />
-          <span className="eyebrow px-4 text-center text-[0.5625rem] text-muted-foreground">Photography to follow</span>
+          <img
+            src={mark.url}
+            alt=""
+            width={375}
+            height={470}
+            loading="lazy"
+            className={cn("w-auto opacity-35 grayscale", compact ? "h-8" : "h-20")}
+          />
+          {compact ? (
+            <span className="sr-only">Photography to follow</span>
+          ) : (
+            <span className="eyebrow px-4 text-center text-[0.5625rem] text-muted-foreground">Photography to follow</span>
+          )}
         </div>
       )}
     </div>

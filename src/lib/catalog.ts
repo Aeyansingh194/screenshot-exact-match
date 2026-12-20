@@ -100,3 +100,36 @@ export function sortProducts(list: Product[], sort: string | undefined): Product
       return out.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured));
   }
 }
+
+const FILTER_KEYS = ["cat", "color", "size", "price", "stock"] as const;
+
+/** Merges a change into the current shop search, dropping emptied fields. */
+export function patchSearch(prev: ShopSearch, patch: ShopSearchPatch): ShopSearch {
+  const merged: Partial<Record<keyof ShopSearch, string | undefined>> = { ...prev, ...patch };
+  const out: ShopSearch = {};
+  for (const key of KEYS) {
+    const value = merged[key];
+    if (value) out[key] = value;
+  }
+  return out;
+}
+
+/** A patch that clears every filter but keeps the search text and sort order. */
+export const CLEAR_FILTERS: ShopSearchPatch = {
+  cat: undefined,
+  color: undefined,
+  size: undefined,
+  price: undefined,
+  stock: undefined,
+};
+
+/** Number of filter choices in effect, for the "Filters (n)" label. */
+export function activeFilterCount(search: ShopSearch, fixedCategory?: Category): number {
+  let n = 0;
+  for (const key of FILTER_KEYS) {
+    if (key === "cat" && fixedCategory) continue;
+    if (key === "price" || key === "stock") n += search[key] ? 1 : 0;
+    else n += toList(search[key]).length;
+  }
+  return n;
+}

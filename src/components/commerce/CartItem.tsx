@@ -15,7 +15,7 @@ export function CartItem({ line }: { line: CartLine }) {
   return (
     <li className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 py-5">
       <Link to="/product/$slug" params={{ slug: product.slug }} aria-label={product.name}>
-        <ProductImage product={product} />
+        <ProductImage product={product} compact />
       </Link>
       <div className="flex min-w-0 flex-col">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
