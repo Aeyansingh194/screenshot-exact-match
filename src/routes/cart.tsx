@@ -8,7 +8,9 @@ import { formatPrice } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: pageMeta("Your Bag", "Review the pieces in your bag.") }),
+  head: () => ({
+    meta: [...pageMeta("Your Bag", "Review the pieces in your bag."), { name: "robots", content: "noindex" }],
+  }),
   component: CartPage,
 });
 
@@ -42,6 +44,9 @@ function CartPage() {
             <span className="font-display text-3xl font-medium">{formatPrice(subtotal)}</span>
           </div>
           <p className="mt-3 text-sm text-muted-foreground">Checkout is not available yet.</p>
+          <Link to="/shop" className={buttonClass("outline", "mt-8")}>
+            Continue shopping
+          </Link>
         </>
       )}
     </Container>

@@ -45,3 +45,32 @@ describe("shop sorting", () => {
     expect(sortProducts(products, "featured")[0]?.isFeatured).toBe(true);
   });
 });
+
+import { activeFilterCount, patchSearch } from "@/lib/catalog";
+import { isValidEmail } from "@/lib/validation";
+
+describe("shop search changes", () => {
+  it("adds a filter and removes one that is cleared", () => {
+    expect(patchSearch({ q: "polo", size: "M" }, { size: undefined, color: "Blue" })).toEqual({
+      q: "polo",
+      color: "Blue",
+    });
+  });
+
+  it("counts each chosen filter, ignoring search text and sort", () => {
+    expect(activeFilterCount({ q: "x", sort: "alpha", color: "Blue,Green", size: "M", stock: "in" })).toBe(4);
+  });
+
+  it("does not count the category on a collection page", () => {
+    expect(activeFilterCount({ cat: "polos", price: "0-2000" }, "polos")).toBe(1);
+  });
+});
+
+describe("newsletter email check", () => {
+  it("accepts a normal address and rejects malformed ones", () => {
+    expect(isValidEmail(" someone@example.com ")).toBe(true);
+    expect(isValidEmail("someone@example")).toBe(false);
+    expect(isValidEmail("someone example.com")).toBe(false);
+    expect(isValidEmail("")).toBe(false);
+  });
+});

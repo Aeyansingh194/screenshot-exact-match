@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -12,6 +13,14 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CustomCursor } from "@/components/animations/CustomCursor";
+import { SmoothScroll } from "@/components/animations/SmoothScroll";
+import { buttonClass } from "@/components/common/Button";
+import { Container } from "@/components/common/Container";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { MobileMenu } from "@/components/layout/MobileMenu";
+import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
 import { QuickView } from "@/components/product/QuickView";
 import { CartProvider } from "@/context/CartContext";
@@ -20,23 +29,21 @@ import { WishlistProvider } from "@/context/WishlistContext";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+    <Container className="flex min-h-[70svh] flex-col items-start justify-center py-24">
+      <p className="eyebrow text-oxblood">Error 404</p>
+      <h1 className="mt-4 font-display text-6xl font-medium uppercase sm:text-7xl">Page not found</h1>
+      <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
+        The page you're looking for doesn't exist or has been moved.
+      </p>
+      <div className="mt-9 flex flex-wrap gap-3">
+        <Link to="/" className={buttonClass("solid")}>
+          Back to home
+        </Link>
+        <Link to="/shop" className={buttonClass("outline")}>
+          Explore the collection
+        </Link>
       </div>
-    </div>
+    </Container>
   );
 }
 
@@ -88,12 +95,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Premium Menswear — Understated. Never Unnoticed." },
       { name: "description", content: "Timeless essentials with distinctive character. A wardrobe that speaks without saying a word." },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "Premium Menswear — Understated. Never Unnoticed." },
       { property: "og:description", content: "Timeless essentials with distinctive character. A wardrobe that speaks without saying a word." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -131,6 +136,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  // The homepage campaign image runs under the header; other pages start below it.
+  const isHome = useRouterState({ select: (st) => st.location.pathname === "/" });
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -138,9 +145,23 @@ function RootComponent() {
       <UIProvider>
         <CartProvider>
           <WishlistProvider>
-            <Outlet />
+            <SmoothScroll />
+            <CustomCursor />
+            <a
+              href="#main"
+              className="eyebrow sr-only z-50 bg-background px-4 py-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+            >
+              Skip to content
+            </a>
+            <Header />
+            <main id="main" className={isHome ? undefined : "pt-[var(--header-h)]"}>
+              <Outlet />
+            </main>
+            <Footer />
             <CartDrawer />
             <QuickView />
+            <SearchOverlay />
+            <MobileMenu />
           </WishlistProvider>
         </CartProvider>
       </UIProvider>

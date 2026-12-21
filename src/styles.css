@@ -325,6 +325,14 @@
 .swiper {
   overflow: visible;
 }
+.lookbook .swiper-pagination {
+  position: static;
+  margin-top: 1.5rem;
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: color-mix(in oklab, var(--ivory) 60%, transparent);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
